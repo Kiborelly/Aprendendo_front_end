@@ -1,0 +1,31 @@
+/* Base 60%: fundo neutro e texto escuro */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to top, #ff7e5f, white);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    color: black;
+}
+
+#formInput {
+    border:2px solid black;
+    padding: 2rem;
+}
+
+
+
+#formInput label,
+#formInput input,
+#formInput button {
+    display: block;
+    margin-bottom: 0.5rem; /* Espaço entre os elementos */
+}
+
+button:hover,
+button:focus {
+    background-color: #2300e6;
+    outline: 2px solid #1a73e8;
+}

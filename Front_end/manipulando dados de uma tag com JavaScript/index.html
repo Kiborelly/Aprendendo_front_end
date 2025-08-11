@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Site</title>
+</head>
+<body>
+
+    <!-- Na teg h1 atribuimos um id para poder ser acessado dentro da teg script parav ser modificado via script -->
+    <h1 id="titulo"></h1>
+
+    <!-- Esta tag permite escrever JavaScript dentro do arquivo HTML-->
+    <script>
+        let name = "Mateus da hora"
+        /*nesta parte document referencia todo o corpo do proprio documento em si, 
+        com getElementById capturamos a teg com id "titulo" e modifiicamos o conteudo da teg com a string reservada na variavel name */
+        document.getElementById("titulo").textContent = "Ola " + name 
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div id="formInput">
+        <label for="tipoContainer">Tipo de Container:</label>
+        <input type="number" name="tipoContainer" id="tipoContainer">
+
+        <label for="pesoPorSaca">Peso por Saca</label>
+        <input type="number" name="pesoPorSaca" id="pesoPorSaca">
+
+        <label for="sacasPorContainer">Sacas por containers</label>
+        <input type="number" name="sacasPorContainer" id="sacasPorContainer">
+
+    
+        <button onclick="calculoContainer()">Calcular</button>
+    
+    </div>
+    <div id="formeOutput">
+        <p id="tituloResultado">Aguardando a entrada de dados.</p>
+        <p id="campoResultado"></p>
+    </div>
+
+
+
+    <script>
+        function calculoContainer() {
+            const pesoSaca = parseFloat(document.getElementById("pesoPorSaca").value);
+            const sacasPorContainer = parseInt(document.getElementById("sacasPorContainer").value); 
+            const tipoContainer = parseInt(document.getElementById("tipoContainer").value); 
+            let fiadaPorContainer;
+            let qtPorFiadas;
+            if(tipoContainer == 40){
+                switch (pesoSaca) {
+                    case 60:
+                         fiadaPorContainer= 14;
+                        break;
+                    case 50:
+                        fiadaPorContainer = 15;
+                        break;
+                    case 40:
+                        fiadaPorContainer = 16;
+                        break;
+                    case 30:
+                    case 25:
+                        fiadaPorContainer = 17;
+                        break;
+                    default:
+                        document.getElementById("tituloResultado").textContent = "Valores invalidos!!!";
+                        document.getElementById("campoResultado").textContent = "Valor de peso por saca não cadastrado solicite um administrador";
+                        break;
+                }
+            }else if(tipoContainer == 20){
+                switch (pesoSaca) {
+                    case 60:
+                    case 50:
+                    case 40:
+                        fiadaPorContainer = 7;
+                        break;
+                    case 30:
+                    case 25:
+                        fiadaPorContainer = 8;
+                        break;
+                    default:
+                        document.getElementById("tituloResultado").textContent = "Valores invalidos!!!";
+                        document.getElementById("campoResultado").textContent = "Valor de peso por saca não cadastrado solicite um administrador";
+                        break;
+                }
+            }else{
+                document.getElementById("tituloResultado").textContent = "Valores invalidos!!!";
+                document.getElementById("campoResultado").textContent = "Tipo de container não cadastrado solicite um administrador";
+            }
+            qtPorFiadas = sacasPorContainer / fiadaPorContainer
+            let qtmodulo = % qtPorFiadas
+            console.log(qtPorFiadas)
+            
+        }
+    </script>
+</body>
+</html>
